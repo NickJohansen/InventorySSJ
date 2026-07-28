@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &725190778568129964
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.2753153
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.2769396
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136975219100995482, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3774105362405965166, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5005990984189769374, guid: 4c26955a04375be428f77dc5aec0169d, type: 3}
+    - target: {fileID: 3774105362405965166, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4064860025461759477, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: cost
+      value: -23
+      objectReference: {fileID: 0}
+    - target: {fileID: 4064860025461759477, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: garbage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4064860025461759477, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: itemName
+      value: PoisonPotion
+      objectReference: {fileID: 0}
+    - target: {fileID: 4064860025461759477, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: description
+      value: Hurts Enemies! Can put you in prison!
+      objectReference: {fileID: 0}
+    - target: {fileID: 4064860025461759477, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: healthPotion
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595907644557907734, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}
+      propertyPath: m_Name
+      value: PoisonPrefab Variant
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fae9787f3bb58574e82eab8d80c9e182, type: 3}

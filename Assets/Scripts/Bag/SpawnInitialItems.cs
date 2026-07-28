@@ -24,48 +24,67 @@ public class SpawnInitialItems : MonoBehaviour
         {
             SpawnAtRandomPoint();
         }
+        GetComponent<Collider2D>().enabled = false; // Disable the collider after spawning items
     }
 
     private void SpawnAtRandomPoint()
     {
-        foreach (var item in itemPrefabs)
+        // Pick one random prefab from the list
+        if (itemPrefabs == null || itemPrefabs.Length == 0)
+            return;
+
+        GameObject item = itemPrefabs[Random.Range(0, itemPrefabs.Length)];
+
+        if (item == null)
+            return;
+
+        Collider2D prefabCollider = item.GetComponent<Collider2D>() ?? item.GetComponentInChildren<Collider2D>();
+        float rad = 0.5f + padding;
+        if (prefabCollider != null)
         {
-            if (item == null)
-                continue;
+            rad = prefabCollider.bounds.extents.magnitude + padding;
+        }
 
-            bool spawned = false; //please stop spawning if it shouldnt ;-;
+        for (int attempt = 0; attempt < maxSpawnAttempts; attempt++)
+        {
+            Vector2 newSpawn = GetRandomPointInCollider(spawnArea);
 
-            
-            Collider prefabCollider = item.GetComponent<Collider>() ?? item.GetComponentInChildren<Collider>();
-            float rad = 0.5f + padding; // fallback radius
-            if (prefabCollider != null)
+            // Check for overlaps excluding the spawn area itself
+            Collider2D[] overlaps = Physics2D.OverlapCircleAll(newSpawn, rad, obstacleMask);
+            bool hasValidOverlap = false;
+
+            foreach (Collider2D col in overlaps)
             {
-                rad = prefabCollider.bounds.extents.magnitude + padding;
-            }
-
-            for (int attempt = 0; attempt < maxSpawnAttempts; attempt++)
-            {
-                Vector3 newSpawn = GetRandomPointInCollider(spawnArea);
-
-                Collider[] overlaps = Physics.OverlapSphere(newSpawn, rad, obstacleMask);
-                if (overlaps.Length == 0)
+                // Ignore the spawn area container itself
+                if (col != spawnArea)
                 {
-                    Instantiate(item, newSpawn, Quaternion.identity);
-                    spawned = true;
+                    hasValidOverlap = true;
                     break;
                 }
+            }
+
+            if (!hasValidOverlap)
+            {
+                Instantiate(item, newSpawn, Quaternion.identity);
+                break;
             }
         }
     }
 
-    private Vector3 GetRandomPointInCollider(Collider2D collider)
+    private Vector2 GetRandomPointInCollider(Collider2D collider)
     {
-        Bounds bounds = collider.bounds; //since when was it this ez to get bounds...
-        Vector3 randomPoint = new Vector3(Random.Range(bounds.min.x, bounds.max.x),Random.Range(bounds.min.y, bounds.max.y),Random.Range(bounds.min.z, bounds.max.z));
+        Bounds bounds = collider.bounds;
+        Vector2 randomPoint = new Vector2(
+            Random.Range(bounds.min.x, bounds.max.x),
+            Random.Range(bounds.min.y, bounds.max.y)
+        );
 
         while (!collider.bounds.Contains(randomPoint))
         {
-            randomPoint = new Vector3(Random.Range(bounds.min.x, bounds.max.x),Random.Range(bounds.min.y, bounds.max.y),Random.Range(bounds.min.z, bounds.max.z));
+            randomPoint = new Vector2(
+                Random.Range(bounds.min.x, bounds.max.x),
+                Random.Range(bounds.min.y, bounds.max.y)
+            );
         }
 
         return randomPoint;
